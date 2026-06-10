@@ -9,13 +9,6 @@ import ru.protei.qa.pages.AuthPage;
 import java.net.URL;
 import java.util.Objects;
 
-/**
- * Базовый тест: поднимает браузер, открывает тестируемую страницу из ресурсов
- * и гарантированно закрывает браузер после каждого теста.
- *
- * <p>Страница ({@code qa-test.html}) лежит в {@code src/test/resources}, поэтому
- * тесты самодостаточны и не зависят от внешнего пути на конкретной машине.
- */
 public abstract class BaseTest {
 
     protected static final String VALID_EMAIL = "test@protei.ru";

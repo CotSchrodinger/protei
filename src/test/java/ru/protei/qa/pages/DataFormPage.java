@@ -8,16 +8,8 @@ import org.openqa.selenium.support.ui.Select;
 
 import java.util.List;
 
-/**
- * Page Object формы добавления данных (блок {@code #inputsPage}).
- *
- * <p>Показывается после успешной авторизации. Помимо ввода и отправки умеет
- * читать строки итоговой таблицы — это позволяет проверять не только факт
- * добавления, но и корректность отображённых значений.
- */
 public class DataFormPage extends BasePage {
 
-    /** Значения выпадающего списка «Пол» (в форме нет value — используется видимый текст). */
     public enum Gender {
         MALE("Мужской"),
         FEMALE("Женский");
@@ -50,7 +42,6 @@ public class DataFormPage extends BasePage {
         super(driver);
     }
 
-    /** {@code true}, если форма добавления открыта (виден её первый инпут). */
     public boolean isOpen() {
         return isVisible(emailInput);
     }
@@ -81,9 +72,9 @@ public class DataFormPage extends BasePage {
     }
 
     /**
-     * Выбирает радиокнопку из группы «Выбор 2».
+     * Выбор радиокнопку из группы Выбор 2.
      *
-     * @param option 1, 2 или 3 — соответствует вариантам 2.1 / 2.2 / 2.3
+     * @param option 1, 2, 3 — соответствует вариантам 2.1, 2.2, 2.3
      */
     public DataFormPage selectRadio(int option) {
         By locator = switch (option) {
@@ -105,7 +96,7 @@ public class DataFormPage extends BasePage {
         return driver.findElements(tableRows).size();
     }
 
-    /** Дожидается, пока в таблице окажется ровно {@code expected} строк. */
+    /** Дожидаемся, пока в таблице окажется ровно {@code expected} строк. */
     public DataFormPage waitForRowCount(int expected) {
         wait.until(ExpectedConditions.numberOfElementsToBe(tableRows, expected));
         return this;
@@ -139,7 +130,6 @@ public class DataFormPage extends BasePage {
         return textOf(blankNameError);
     }
 
-    /** Текст модального окна об успехе (UIkit modal). */
     public String successModalText() {
         return waitVisible(openModal).getText();
     }

@@ -17,7 +17,6 @@ class DataFormTests extends BaseTest {
 
     @BeforeEach
     void login() {
-        // Базовый @BeforeEach (openPage) уже отработал — браузер на странице авторизации.
         dataForm = authPage.loginAs(VALID_EMAIL, VALID_PASSWORD);
         assertTrue(dataForm.isOpen(), "Предусловие: форма добавления должна быть открыта");
     }

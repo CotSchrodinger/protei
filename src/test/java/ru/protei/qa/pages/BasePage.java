@@ -9,14 +9,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-/**
- * Базовый Page Object.
- *
- * <p>Инкапсулирует {@link WebDriver} и общие действия: ввод, клик, проверку
- * видимости, чтение текста. Все ожидания — явные ({@link WebDriverWait}),
- * неявные (implicit wait) намеренно не используются, чтобы не смешивать
- * две модели ожидания.
- */
 public abstract class BasePage {
 
     protected final WebDriver driver;
@@ -45,7 +37,6 @@ public abstract class BasePage {
         waitClickable(locator).click();
     }
 
-    /** {@code true}, если элемент появился и виден в пределах таймаута, иначе {@code false}. */
     protected boolean isVisible(By locator) {
         try {
             return waitVisible(locator).isDisplayed();

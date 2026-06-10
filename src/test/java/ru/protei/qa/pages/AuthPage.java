@@ -3,20 +3,13 @@ package ru.protei.qa.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-/**
- * Page Object формы авторизации (блок {@code #authPage}).
- *
- * <p>Локаторы спрятаны внутри класса — тесты работают с действиями
- * («ввести email», «войти»), а не с деталями вёрстки. Методы-действия
- * возвращают Page Object (Fluent API) для читаемых цепочек вызовов.
- */
+
 public class AuthPage extends BasePage {
 
     private final By emailInput = By.id("loginEmail");
     private final By passwordInput = By.id("loginPassword");
     private final By submitButton = By.id("authButton");
 
-    // Ошибки ищем внутри своего контейнера, чтобы не пересечься с формой данных.
     private final By emailFormatError = By.cssSelector("#authAlertsHolder #emailFormatError");
     private final By invalidCredentialsError = By.cssSelector("#authAlertsHolder #invalidEmailPassword");
 
@@ -39,12 +32,6 @@ public class AuthPage extends BasePage {
         return this;
     }
 
-    /**
-     * Полный сценарий входа.
-     *
-     * @return Page Object формы добавления данных. Объект валиден (форма реально
-     * открыта) только при успешном входе — проверяйте {@link DataFormPage#isOpen()}.
-     */
     public DataFormPage loginAs(String email, String password) {
         typeEmail(email);
         typePassword(password);
