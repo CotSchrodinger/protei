@@ -1,0 +1,40 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5 (Jupiter) — тестовый фреймворк
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Selenium 4 — браузерная автоматизация.
+    // С версии 4.6 драйвер браузера скачивается автоматически (Selenium Manager),
+    // поэтому WebDriverManager не нужен.
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.33.0'
+}
+
+test {
+    useJUnitPlatform()
+
+    // -Dheadless=false запускает браузер в видимом режиме (по умолчанию headless).
+    systemProperty 'headless', System.getProperty('headless', 'true')
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+}
